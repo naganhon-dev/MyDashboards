@@ -24,7 +24,8 @@ import Inbox, { type Note } from './components/Inbox';
 import KnowledgeBase, { type Algorithm } from './components/KnowledgeBase';
 import Sprint from './components/Sprint';
 
-type Workspace = 'work' | 'personal';
+// 'assistant' is paid side work for the CEO: its own colour, and it stays out of the work sprint report
+type Workspace = 'work' | 'assistant' | 'personal';
 type View = 'plan' | 'sprint' | 'inbox' | 'kb';
 type Owned<T> = T & { userId: string; createdAt: Timestamp; workspace?: Workspace };
 
@@ -311,14 +312,14 @@ function App() {
   const search = <GlobalSearch tasks={tasks} notes={notes} algorithms={algorithms} onTask={(t) => { setView('plan'); openTask(t); }} onView={setView} />;
 
   const workspaceSwitch = (
-    <div className="grid grid-cols-2 gap-1 rounded-xl bg-track p-1" role="radiogroup" aria-label="Пространство">
-      {([['work', 'Работа'], ['personal', 'Личное']] as const).map(([ws, label]) => (
+    <div className="flex gap-1 rounded-xl bg-track p-1" role="radiogroup" aria-label="Пространство">
+      {([['work', 'Работа'], ['assistant', 'Помощник'], ['personal', 'Личное']] as const).map(([ws, label]) => (
         <button
           key={ws}
           role="radio"
           aria-checked={workspace === ws}
           onClick={() => setWorkspace(ws)}
-          className={cn('min-h-9 rounded-[9px] px-3 text-[13px] font-semibold transition', workspace === ws ? 'route-gradient text-white shadow-sm' : 'text-muted-foreground hover:text-ink')}
+          className={cn('min-h-9 flex-auto whitespace-nowrap rounded-[9px] px-1.5 text-[12.5px] font-semibold transition', workspace === ws ? 'route-gradient text-white shadow-sm' : 'text-muted-foreground hover:text-ink')}
         >
           {label}
         </button>
