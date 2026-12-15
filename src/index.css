@@ -6,7 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Same token names as MailFlow and Retention. The planner's own gradient is plum
-   (lavender → violet → plum); the personal workspace swaps it for sun (yellow → coral). */
+   (lavender → violet → plum); the personal workspace swaps it for sun (yellow → coral),
+   the assistant one for sea green. */
 @theme {
   --font-sans: "Onest", system-ui, sans-serif;
   --font-display: "Unbounded", "Onest", sans-serif;
@@ -39,6 +40,15 @@
   --accent-wash: #efeafc;
   /* Anything carrying white text: ≥4.5:1 along the whole gradient (the light end of accent-1 was 2.1:1) */
   --accent-strong: #6d4fcc;
+}
+/* Assistant work: sea green, far enough from plum and sun to tell the three apart at a glance */
+:root[data-ws="assistant"] {
+  --accent-1: #8fd8c4;
+  --accent-2: #1f8a70;
+  --accent-3: #0f4d40;
+  --accent-text: #17705a;
+  --accent-wash: #e3f5ef;
+  --accent-strong: #1a7d65;
 }
 :root[data-ws="personal"] {
   --accent-1: #f7c948;
